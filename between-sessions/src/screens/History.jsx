@@ -1,6 +1,6 @@
 import { useAppData } from "../data/AppDataProvider.jsx";
 import { formatLongDay, lastNDays, todayKey } from "../data/dates.js";
-import { checkInCount, reachedOutCount, scaleAverage } from "../data/stats.js";
+import { scaleAverage } from "../data/stats.js";
 
 const DAYS_SHOWN = 14;
 
@@ -10,23 +10,12 @@ const weekdayOnly = (key) => formatLongDay(key).split(",")[0] ?? formatLongDay(k
 export default function History() {
   const { data } = useAppData();
   const days = lastNDays(DAYS_SHOWN);
-  const checkIns = checkInCount(data.days, 7);
-  const reachOuts = reachedOutCount(data.days, 7);
   const lightAvg = scaleAverage(data.days, "lightness", 7);
   const energyAvg = scaleAverage(data.days, "energy", 7);
 
   return (
     <main className="p-4 pb-24">
       <h1 className="text-xl font-semibold">Log</h1>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
-        You checked in on {checkIns} of the last 7 days.
-        {reachOuts > 0 && (
-          <>
-            <br />
-            You reached out to someone on {reachOuts} of them.
-          </>
-        )}
-      </p>
       <div className="mt-2 flex gap-4 text-xs text-muted">
         {lightAvg != null && <span>light ≈ {lightAvg.toFixed(1)}/10</span>}
         {energyAvg != null && <span>energy ≈ {energyAvg.toFixed(1)}/10</span>}

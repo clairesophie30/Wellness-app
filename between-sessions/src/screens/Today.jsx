@@ -1,6 +1,6 @@
 import { useAppData } from "../data/AppDataProvider.jsx";
 import { formatLongDay, todayKey } from "../data/dates.js";
-import { checkInCount, commitmentCount, reachedOutCount } from "../data/stats.js";
+import { commitmentCount } from "../data/stats.js";
 import { useGremlin } from "../gremlin/useGremlin.js";
 import Gremlin from "../gremlin/Gremlin.jsx";
 import SpeechBubble from "../gremlin/SpeechBubble.jsx";
@@ -15,8 +15,6 @@ export default function Today() {
   const { data, today, setScale, patchToday, toggleCommitment } = useAppData();
   const gremlin = useGremlin();
   const commitments = data.commitments.filter((c) => !c.archived);
-  const checkIns = checkInCount(data.days, 7);
-  const reachOuts = reachedOutCount(data.days, 7);
 
   return (
     <main className="px-4 pb-24 pt-5">
@@ -114,16 +112,6 @@ export default function Today() {
           </ul>
         </section>
       )}
-
-      <p className="mt-5 text-center text-sm leading-relaxed text-muted">
-        You checked in on {checkIns} of the last 7 days.
-        {reachOuts > 0 && (
-          <>
-            <br />
-            You reached out to someone on {reachOuts} of them.
-          </>
-        )}
-      </p>
     </main>
   );
 }
