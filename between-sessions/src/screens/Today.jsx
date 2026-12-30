@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useAppData } from "../data/AppDataProvider.jsx";
 import { formatLongDay, todayKey } from "../data/dates.js";
 import { useGremlin } from "../gremlin/useGremlin.js";
@@ -49,6 +50,9 @@ export default function Today() {
           value={today.energy}
           onChange={(value) => setScale("energy", value)}
         />
+        <Link to="/now/check" className="self-center text-sm text-muted underline decoration-border">
+          sitting with a feeling?
+        </Link>
       </section>
 
       <section className={`mt-4 ${panelClass}`}>

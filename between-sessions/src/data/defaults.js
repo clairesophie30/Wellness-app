@@ -54,6 +54,22 @@ export function defaultContacts() {
   ];
 }
 
+/** What helps at each level of the intensity check. */
+export function defaultStrategies() {
+  return [
+    {
+      tier: "regulate",
+      label: "Ice dive",
+      note: "Cold water on the face can slow your heart quickly. Check with a doctor first if you have a heart condition or an eating disorder.",
+    },
+    { tier: "regulate", label: "Go for a run", note: "" },
+    { tier: "regulate", label: "Take a walk", note: "" },
+    { tier: "regulate", label: "Drink a big glass of cold water", note: "" },
+    { tier: "settle", label: "Journal a few lines", note: "" },
+    { tier: "settle", label: "Meditate for a few minutes", note: "" },
+  ].map((strategy) => ({ ...strategy, id: makeId("s") }));
+}
+
 /**
  * A gremlin line. `context` decides when it can be said; `warmth` (1–3)
  * marks welcome-back lines that only make sense after a longer absence.
@@ -191,6 +207,7 @@ export function createDefaultData(now = new Date()) {
     commitments: defaultCommitments(iso),
     cards: defaultCards(),
     contacts: defaultContacts(),
+    strategies: defaultStrategies(),
     gremlin: {
       name: "",
       createdAt: iso,

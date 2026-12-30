@@ -17,6 +17,10 @@ const LETTER_FIELDS = [
   { key: "title", label: "Title", required: true },
   { key: "body", label: "Letter", multiline: true, required: true },
 ];
+const STRATEGY_FIELDS = [
+  { key: "label", label: "What helps?", required: true },
+  { key: "note", label: "A note to yourself (optional)", multiline: true },
+];
 const COMMITMENT_FIELDS = [{ key: "label", label: "What is it?", required: true }];
 
 /** The parts of the app people fill in themselves. */
@@ -76,6 +80,24 @@ export default function SettingsLists() {
         fields={LETTER_FIELDS}
         onSave={saveTo("cards", "card", newCard("letter"))}
         onRemove={removeFrom("cards")}
+      />
+      <ListEditor
+        title="When it’s strong (7–10)"
+        hint="Things that bring it down. No thinking required."
+        addLabel="Add something"
+        items={data.strategies.filter((s) => s.tier === "regulate")}
+        fields={STRATEGY_FIELDS}
+        onSave={saveTo("strategies", "s", () => ({ tier: "regulate" }))}
+        onRemove={removeFrom("strategies")}
+      />
+      <ListEditor
+        title="When it’s medium (4–6)"
+        hint="Things that help you settle before looking closer."
+        addLabel="Add something"
+        items={data.strategies.filter((s) => s.tier === "settle")}
+        fields={STRATEGY_FIELDS}
+        onSave={saveTo("strategies", "s", () => ({ tier: "settle" }))}
+        onRemove={removeFrom("strategies")}
       />
       <ListEditor
         title="Today’s things"

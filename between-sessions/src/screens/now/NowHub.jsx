@@ -6,6 +6,7 @@ import SpeechBubble from "../../gremlin/SpeechBubble.jsx";
 
 const OPTIONS = [
   { to: "/now/reach-out", title: "Reach out", sub: "Someone who is glad to hear from you", primary: true },
+  { to: "/now/check", title: "How strong is it?", sub: "Find what fits this level", primary: false },
   { to: "/now/evidence", title: "Evidence", sub: "Proof it has been wrong before", primary: false },
   { to: "/now/letters", title: "A letter from a good day", sub: "Your own words, from a clearer hour", primary: false },
 ];
