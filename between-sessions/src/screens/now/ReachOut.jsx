@@ -39,7 +39,8 @@ export default function ReachOut() {
           {data.contacts.map((contact) => {
             const contacted = contactedId === contact.id;
             const saved = savedId === contact.id;
-            const smsHref = `sms:${contact.phone ?? ""}?&body=${encodeURIComponent(contact.opener ?? "")}`;
+            const phone = (contact.phone ?? "").replace(/[^\d+]/g, ""); // "(555) 010-1234" -> "5550101234"
+            const smsHref = `sms:${phone}?&body=${encodeURIComponent(contact.opener ?? "")}`;
             return (
               <li key={contact.id} className="rounded-2xl border border-border bg-surface p-4">
                 <p className="text-lg font-semibold">{contact.name}</p>
@@ -51,9 +52,9 @@ export default function ReachOut() {
                 >
                   {contact.opener ? `“${contact.opener}”` : `Text ${contact.name}`}
                 </a>
-                {contact.phone && (
+                {phone && (
                   <a
-                    href={`tel:${contact.phone}`}
+                    href={`tel:${phone}`}
                     onClick={() => onContact(contact.id)}
                     className="mt-2 block text-center text-sm text-muted underline decoration-border"
                   >
