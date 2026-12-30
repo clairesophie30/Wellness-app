@@ -33,6 +33,12 @@ export default function History() {
               </p>
               {day.reachedOut && <p className="mt-1 text-xs font-medium text-warm">reached out ✓</p>}
               {done.length > 0 && <p className="mt-1 text-xs text-muted">{done.join(" · ")}</p>}
+              {day.feelings?.map((feeling) => (
+                <p key={feeling.id} className="mt-2 text-sm leading-relaxed text-text">
+                  <span className="font-medium text-accent">{feeling.name}</span>
+                  {feeling.note && ` — ${feeling.note}`}
+                </p>
+              ))}
               {day.note && <p className="mt-2 text-sm leading-relaxed text-text">{day.note}</p>}
             </li>
           );

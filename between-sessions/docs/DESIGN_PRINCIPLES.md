@@ -29,7 +29,7 @@ Everything stays on the device. No accounts, no servers, no analytics. Any featu
 
 ## Help is always close
 
-Crisis resources should be reachable from every hard-moment screen in one tap, without scrolling.
+A way to reach a real person is one tap from the "I'm having a hard time" screen. Crisis lines are listed on Reach out.
 
 ## The gremlin is steady
 

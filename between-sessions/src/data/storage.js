@@ -30,6 +30,7 @@ export function normalizeData(raw, now = new Date()) {
     commitments: arrayOr(raw.commitments, defaults.commitments),
     cards: arrayOr(raw.cards, defaults.cards),
     contacts: arrayOr(raw.contacts, defaults.contacts),
+    strategies: arrayOr(raw.strategies, defaults.strategies),
     gremlin: {
       name: typeof gremlin.name === "string" ? gremlin.name : defaults.gremlin.name,
       createdAt:
