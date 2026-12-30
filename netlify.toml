@@ -1,0 +1,4 @@
+[build]
+  base = "between-sessions"
+  command = "npm run build"
+  publish = "dist"
