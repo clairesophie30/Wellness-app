@@ -3,6 +3,7 @@ import { useAppData } from "../data/AppDataProvider.jsx";
 import { exportData, importData } from "../data/storage.js";
 import { useGremlin } from "../gremlin/useGremlin.js";
 import Gremlin from "../gremlin/Gremlin.jsx";
+import SettingsLists from "./SettingsLists.jsx";
 import { inputClass, panelClass, secondaryButtonClass } from "../components/styles.js";
 
 export default function Settings() {
@@ -84,6 +85,8 @@ export default function Settings() {
           className="mt-1 w-full accent-[var(--accent)]"
         />
       </section>
+
+      <SettingsLists />
 
       <section className={`mt-4 ${panelClass}`}>
         <h2 className="text-sm text-muted">Backup</h2>

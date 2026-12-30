@@ -1,6 +1,5 @@
 import { useAppData } from "../data/AppDataProvider.jsx";
 import { formatLongDay, todayKey } from "../data/dates.js";
-import { commitmentCount } from "../data/stats.js";
 import { useGremlin } from "../gremlin/useGremlin.js";
 import Gremlin from "../gremlin/Gremlin.jsx";
 import SpeechBubble from "../gremlin/SpeechBubble.jsx";
@@ -81,7 +80,6 @@ export default function Today() {
           <ul className="mt-2 flex flex-col">
             {commitments.map((commitment) => {
               const done = today.completed.includes(commitment.id);
-              const count = commitmentCount(data.days, commitment.id, 7);
               return (
                 <li key={commitment.id}>
                   <button
@@ -104,7 +102,6 @@ export default function Today() {
                     >
                       {commitment.label}
                     </span>
-                    <span className="text-xs tabular-nums text-muted">{count}/7</span>
                   </button>
                 </li>
               );
