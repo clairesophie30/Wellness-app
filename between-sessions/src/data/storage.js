@@ -22,7 +22,6 @@ export function normalizeData(raw, now = new Date()) {
 
   const gremlin = isObject(raw.gremlin) ? raw.gremlin : {};
   const appearance = isObject(gremlin.appearance) ? gremlin.appearance : {};
-  const lines = arrayOr(raw.gremlinLines, defaults.gremlinLines);
 
   return {
     schemaVersion: SCHEMA_VERSION,
@@ -31,6 +30,8 @@ export function normalizeData(raw, now = new Date()) {
     cards: arrayOr(raw.cards, defaults.cards),
     contacts: arrayOr(raw.contacts, defaults.contacts),
     strategies: arrayOr(raw.strategies, defaults.strategies),
+    animals: arrayOr(raw.animals, defaults.animals),
+    rocks: arrayOr(raw.rocks, defaults.rocks),
     gremlin: {
       name: typeof gremlin.name === "string" ? gremlin.name : defaults.gremlin.name,
       createdAt:
@@ -53,7 +54,6 @@ export function normalizeData(raw, now = new Date()) {
             : defaults.gremlin.appearance.scale,
       },
     },
-    gremlinLines: lines.length ? lines : defaults.gremlinLines,
     therapyNotes: arrayOr(raw.therapyNotes, defaults.therapyNotes),
   };
 }

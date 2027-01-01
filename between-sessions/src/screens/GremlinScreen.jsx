@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useAppData } from "../data/AppDataProvider.jsx";
 import { useGremlin } from "../gremlin/useGremlin.js";
 import Gremlin from "../gremlin/Gremlin.jsx";
-import SpeechBubble from "../gremlin/SpeechBubble.jsx";
+import FeelingsBox from "../box/FeelingsBox.jsx";
 import { primaryButtonClass } from "../components/styles.js";
 
 /** Shown the first time, before the gremlin has a name. */
@@ -59,15 +59,5 @@ export default function GremlinScreen() {
     );
   }
 
-  return (
-    <main className="flex min-h-dvh flex-col items-center justify-center p-4">
-      <div className="w-full max-w-[280px]">
-        <Gremlin life={life} hue={gremlin.appearance.hue} scale={gremlin.appearance.scale} name={gremlin.name} />
-      </div>
-      <div className="mt-2 w-full max-w-sm">
-        <SpeechBubble line={life.line} />
-      </div>
-      <p className="mt-1 text-xs text-muted">{life.held ? "held" : "tap to pet · press and hold to settle"}</p>
-    </main>
-  );
+  return <FeelingsBox life={life} />;
 }

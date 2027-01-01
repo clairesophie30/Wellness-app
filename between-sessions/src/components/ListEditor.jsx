@@ -5,6 +5,7 @@ import { inputClass, panelClass, primaryButtonClass, secondaryButtonClass, texta
  * A Settings section for adding, editing and removing items in a list.
  *
  * `fields` describes the form: { key, label, placeholder, type, multiline, required }.
+ * A field with `options` ([{ value, label }]) is a dropdown.
  * `onSave(values, id)` gets a null id for a new item. `onRemove(id)` is called
  * only after the person confirms.
  */
@@ -17,7 +18,7 @@ export default function ListEditor({ title, hint, addLabel, items, fields, onSav
 
   const open = (item) => {
     setEditingId(item ? item.id : "new");
-    setValues(Object.fromEntries(fields.map(({ key }) => [key, item?.[key] ?? ""])));
+    setValues(Object.fromEntries(fields.map(({ key, options }) => [key, item?.[key] ?? options?.[0].value ?? ""])));
     setConfirming(false);
   };
 
@@ -38,18 +39,24 @@ export default function ListEditor({ title, hint, addLabel, items, fields, onSav
 
   const form = editingId && (
     <form onSubmit={save} className="flex flex-col gap-3 py-3">
-      {fields.map(({ key, label, placeholder, type = "text", multiline }) => {
-        const Field = multiline ? "textarea" : "input";
+      {fields.map(({ key, label, placeholder, type = "text", multiline, options }) => {
+        const Field = options ? "select" : multiline ? "textarea" : "input";
         return (
           <label key={key} className="block text-sm text-muted">
             {label}
             <Field
-              {...(multiline ? { rows: 4 } : { type })}
+              {...(options ? {} : multiline ? { rows: 4 } : { type })}
               value={values[key]}
               placeholder={placeholder}
               onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
               className={multiline ? textareaClass : `${inputClass} placeholder:text-muted`}
-            />
+            >
+              {options?.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </Field>
           </label>
         );
       })}

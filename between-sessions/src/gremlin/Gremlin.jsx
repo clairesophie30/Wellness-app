@@ -1,109 +1,90 @@
-import { blobPath } from "./blobPath.js";
+/** Fur colours for a hue (0-360). Keeps the fur soft and a little grey. */
+export const gremlinPalette = (hue) => ({
+  "--g-fur": `hsl(${hue} 13% 68%)`,
+  "--g-body": `hsl(${hue} 12% 64%)`,
+  "--g-ear": `hsl(${hue} 11% 60%)`,
+  "--g-light": `hsl(${hue} 14% 77%)`,
+  "--g-line": `hsl(${hue} 11% 54%)`,
+  "--g-belly": `hsl(${hue} 18% 89%)`,
+  "--g-muzzle": `hsl(${hue} 20% 93%)`,
+});
 
-const roundStroke = { strokeLinecap: "round", strokeLinejoin: "round" };
+const DARK = "#3a2e40";
+const EYE = "#211a26";
+const round = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" };
 
-function Mouth({ attention, held }) {
-  const dark = "var(--g-dark)";
+function Eye({ cx, look, gaze }) {
+  if (look === "squint") return <path d={`M${cx - 10},68 Q${cx},57 ${cx + 10},68`} stroke={EYE} strokeWidth="4.5" {...round} />;
+  if (look === "closed") return <path d={`M${cx - 10},66 Q${cx},75 ${cx + 10},66`} stroke={EYE} strokeWidth="3.5" {...round} />;
+  const x = gaze.x * 2;
+  const y = gaze.y * 1.6;
+  return (
+    <g>
+      <ellipse cx={cx} cy="67" rx="10" ry="10.5" fill={EYE} />
+      <circle cx={cx + 3 + x} cy={63 + y} r="3.6" fill="#fff" />
+      <circle cx={cx - 3 + x} cy={72 + y} r="1.7" fill="#fff" opacity="0.6" />
+      {look === "drowsy" && <path d={`M${cx - 12},67 Q${cx},63 ${cx + 12},67 V54 H${cx - 12} Z`} fill="var(--g-light)" />}
+    </g>
+  );
+}
 
-  // Asleep or held: a small closed line.
-  if (held || attention === "asleep") {
-    return <path d="M100,128 L100,133" stroke={dark} strokeWidth="2.8" fill="none" {...roundStroke} />;
-  }
-
-  // Hyper: wide open, tongue showing.
+function Mouth({ attention }) {
   if (attention === "hyper") {
     return (
       <>
-        <path d="M88,132 Q100,152 112,132 Z" fill="var(--g-mouth)" stroke="var(--g-mouth)" strokeWidth="5.5" {...roundStroke} />
-        <path d="M94,139 Q100,146 106,139 Z" fill="var(--g-tongue)" stroke="var(--g-tongue)" strokeWidth="3" {...roundStroke} />
+        <path d="M88,103 Q100,122 112,103 Z" fill={DARK} stroke={DARK} strokeWidth="3" strokeLinejoin="round" />
+        <path d="M94,110 Q100,116 106,110 Z" fill="#d98fa6" />
       </>
     );
   }
+  if (attention === "curious") return <ellipse cx="100" cy="107" rx="4.5" ry="5" fill={DARK} />;
+  return <path d="M100,96 V103 M100,103 Q93,111 86,104 M100,103 Q107,111 114,104" stroke={DARK} strokeWidth="2.5" {...round} />;
+}
 
-  // Curious: a little "o".
-  if (attention === "curious") {
-    return (
-      <>
-        <path d="M100,128 L100,132" stroke={dark} strokeWidth="2.8" fill="none" {...roundStroke} />
-        <ellipse cx="100" cy="137" rx="5" ry="6" fill="var(--g-mouth)" />
-      </>
-    );
-  }
-
-  // Calm / drowsy: a soft "w" mouth.
+/** Just the head, drawn in a 200 x 130 space. `look`: open, drowsy, closed or squint. */
+export function GremlinHead({ look = "open", attention = "calm", gaze = { x: 0, y: 0 } }) {
   return (
-    <g stroke={dark} strokeWidth="2.8" fill="none" {...roundStroke}>
-      <path d="M100,127 L100,133" />
-      <path d="M100,133 Q95,139 90,135" />
-      <path d="M100,133 Q105,139 110,135" />
+    <g>
+      <path d="M58,26 C44,14 22,22 22,42 C22,58 34,66 46,64 Z M142,26 C156,14 178,22 178,42 C178,58 166,66 154,64 Z" fill="var(--g-ear)" />
+      <path d="M52,34 C42,27 31,32 31,43 C31,52 38,57 46,56 Z M148,34 C158,27 169,32 169,43 C169,52 162,57 154,56 Z" fill="#d3a3ae" />
+      <path
+        d="M100,16 C138,14 164,38 166,70 L176,80 L166,85 L172,97 L160,98 L162,109 L148,108 C138,122 120,128 100,128 C80,128 62,122 52,108 L38,109 L40,98 L28,97 L34,85 L24,80 L34,70 C36,38 62,14 100,16 Z M90,17 L86,7 L96,13 L101,3 L106,13 L116,8 L111,18 Z"
+        fill="var(--g-fur)"
+        stroke="var(--g-fur)"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path d="M64,44 C72,36 84,42 88,58 C92,74 84,86 70,86 C54,86 48,74 52,62 Z M136,44 C128,36 116,42 112,58 C108,74 116,86 130,86 C146,86 152,74 148,62 Z" fill="var(--g-light)" />
+      <path
+        d="M92,24 l1,8 M101,22 v9 M110,24 l-1,8 M44,66 l7,2 M42,78 l8,1 M44,90 l8,-1 M156,66 l-7,2 M158,78 l-8,1 M156,90 l-8,-1 M56,42 l5,5 M144,42 l-5,5 M62,112 l6,-4 M138,112 l-6,-4"
+        stroke="var(--g-line)"
+        strokeWidth="2"
+        {...round}
+      />
+      <path d="M100,76 C122,76 134,88 132,102 C130,118 116,124 100,124 C84,124 70,118 68,102 C66,88 78,76 100,76 Z" fill="var(--g-muzzle)" />
+      <path d="M88,84 C92,78 108,78 112,84 C112,92 106,96 100,96 C94,96 88,92 88,84 Z" fill={DARK} />
+      <ellipse cx="96" cy="84" rx="4" ry="2" fill="#fff" opacity="0.45" />
+      <Mouth attention={look === "open" ? attention : "calm"} />
+      <ellipse cx="58" cy="90" rx="8" ry="4.5" fill="#d98fa6" opacity="0.45" />
+      <ellipse cx="142" cy="90" rx="8" ry="4.5" fill="#d98fa6" opacity="0.45" />
+      <Eye cx={70} look={look} gaze={gaze} />
+      <Eye cx={130} look={look} gaze={gaze} />
     </g>
   );
 }
 
-const EYE_RX = 14.5;
-
-function Eye({ cx, side, closed, half, gaze }) {
-  if (closed) {
-    return (
-      <path
-        d={`M${cx - 12},87 Q${cx},98 ${cx + 12},87`}
-        stroke="var(--g-fur)"
-        strokeWidth="3.6"
-        fill="none"
-        strokeLinecap="round"
-      />
-    );
-  }
-
-  return (
-    <g transform={`rotate(${side * 7} ${cx} 88)`}>
-      <ellipse cx={cx} cy={88} rx={EYE_RX} ry={13} fill="var(--g-sclera)" />
-      <g transform={`translate(${gaze.x * 3} ${gaze.y * 2.4})`}>
-        <circle cx={cx} cy={87} r="10" fill="var(--g-iris)" />
-        <circle cx={cx} cy={87} r="6.4" fill="var(--g-dark)" />
-        <ellipse cx={cx + 3.4} cy={88 - 4.6} rx="3.9" ry="3.3" fill="#fff" opacity="0.95" />
-        <circle cx={cx - 4} cy={91} r="2.2" fill="#fff" opacity="0.5" />
-      </g>
-      {/* lower lid */}
-      <path
-        d={`M${cx - EYE_RX - 1},101 Q${cx},97 ${cx + EYE_RX + 1},101 L${cx + EYE_RX + 1},106 L${cx - EYE_RX - 1},106 Z`}
-        fill="var(--g-patch)"
-      />
-      {/* heavy upper lid when drowsy */}
-      {half && (
-        <path
-          d={`M${cx - EYE_RX - 1},90 Q${cx},96 ${cx + EYE_RX + 1},90 L${cx + EYE_RX + 1},72 L${cx - EYE_RX - 1},72 Z`}
-          fill="var(--g-patch)"
-        />
-      )}
-    </g>
-  );
+/** How its eyes look for its current mood. */
+export function lookFor({ attention, blinking, held }) {
+  if (blinking || held || attention === "asleep") return "closed";
+  return attention === "drowsy" ? "drowsy" : "open";
 }
 
 /**
- * The gremlin. `life` comes from useGremlin(); `hue` (0–360) sets its colour.
+ * The gremlin sitting up. `life` comes from useGremlin(); `hue` sets its colour.
  * Tap to pet, press and hold to settle.
  */
 export default function Gremlin({ life, hue, scale, name, className }) {
-  const { attention, blinking, behaviour, squashing, held, gaze, containerRef, onPointerDown, onPointerUp } = life;
-
-  const eyesClosed = blinking || attention === "asleep" || held;
-  const drowsy = attention === "drowsy";
-  const earLift = attention === "hyper" ? -5 : attention === "curious" ? -3 : attention === "asleep" ? 4 : 0;
-
-  const palette = {
-    "--g-fur": `hsl(${hue} 20% 78%)`,
-    "--g-tuft": `hsl(${hue} 30% 90%)`,
-    "--g-light": `hsl(${hue} 34% 92%)`,
-    "--g-patch": `hsl(${hue} 20% 31%)`,
-    "--g-dark": `hsl(${hue} 22% 24%)`,
-    "--g-iris": "hsl(28 34% 34%)",
-    "--g-blush": `hsl(${hue - 45} 58% 74%)`,
-    "--g-mouth": `hsl(${hue} 24% 22%)`,
-    "--g-tongue": `hsl(${hue - 40} 50% 66%)`,
-    "--g-sclera": "#fdfbff",
-  };
-
+  const { attention, behaviour, squashing, held, gaze, containerRef, onPointerDown, onPointerUp } = life;
   return (
     <div ref={containerRef} className={className}>
       <button
@@ -115,72 +96,27 @@ export default function Gremlin({ life, hue, scale, name, className }) {
         aria-label={`${name || "The gremlin"} - tap to pet, press and hold to settle`}
         className="block w-full touch-none select-none border-0 bg-transparent p-0"
       >
-        <svg
-          viewBox="0 0 200 200"
-          role="img"
-          aria-hidden="true"
-          className="w-full overflow-visible"
-          style={{ transform: `scale(${scale})`, ...palette }}
-        >
+        <svg viewBox="10 0 200 200" aria-hidden="true" className="w-full overflow-visible" style={{ transform: `scale(${scale})`, ...gremlinPalette(hue) }}>
           <g className={behaviour ? `beh-${behaviour}` : undefined}>
             <g className={held ? undefined : "gremlin-bob"}>
-              <g className={squashing ? "gremlin-squash" : undefined} strokeLinejoin="round">
-                {/* ears */}
-                <g transform={`translate(0 ${earLift})`}>
-                  <path d={blobPath(44, 84, 27, 26, 9)} fill="var(--g-fur)" />
-                  <path d={blobPath(156, 84, 27, 26, 9)} fill="var(--g-fur)" />
-                  <path d={blobPath(42, 84, 21, 20, 8)} fill="var(--g-patch)" />
-                  <path d={blobPath(158, 84, 21, 20, 8)} fill="var(--g-patch)" />
-                  <path d={blobPath(38, 86, 11, 10, 7)} fill="var(--g-tuft)" opacity="0.85" />
-                  <path d={blobPath(162, 86, 11, 10, 7)} fill="var(--g-tuft)" opacity="0.85" />
+              <g className={squashing ? "gremlin-squash" : undefined}>
+                <path d="M64,104 C50,128 46,164 60,184 H160 C174,164 170,128 156,104 Z" fill="var(--g-body)" />
+                <path d="M84,122 C76,144 78,172 90,184 H130 C142,172 144,144 136,122 Z" fill="var(--g-belly)" />
+                <path d="M62,132 l7,3 M58,148 l8,1 M60,164 l8,-1 M158,132 l-7,3 M162,148 l-8,1 M160,164 l-8,-1" stroke="var(--g-line)" strokeWidth="2" {...round} />
+                <path d="M48,182 C46,168 84,166 88,180 C88,194 50,194 48,182 Z M132,180 C136,166 174,168 172,182 C170,194 132,194 132,180 Z" fill="var(--g-fur)" stroke="var(--g-line)" strokeWidth="2" />
+                <ellipse cx="68" cy="183" rx="9" ry="5" fill="#cfa6b0" />
+                <ellipse cx="152" cy="183" rx="9" ry="5" fill="#cfa6b0" />
+                <path
+                  d="M64,120 C56,134 62,150 78,152 C90,152 92,142 86,134 C82,128 80,124 78,120 Z M156,120 C164,134 158,150 142,152 C130,152 128,142 134,134 C138,128 140,124 142,120 Z"
+                  fill="var(--g-fur)"
+                  stroke="var(--g-line)"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                <path d="M74,145 v5 M80,145 v5 M146,145 v5 M140,145 v5" stroke="var(--g-line)" strokeWidth="1.6" {...round} />
+                <g transform="translate(25 6) scale(0.85)">
+                  <GremlinHead look={lookFor(life)} attention={attention} gaze={gaze} />
                 </g>
-
-                {/* tail, arms, feet, body, head */}
-                <g fill="var(--g-fur)">
-                  <path d={blobPath(152, 160, 11, 10, 6)} />
-                  <path d={blobPath(56, 152, 17, 15, 7)} />
-                  <path d={blobPath(144, 152, 17, 15, 7)} />
-                  <path d={blobPath(78, 180, 17, 13, 7)} />
-                  <path d={blobPath(122, 180, 17, 13, 7)} />
-                  <path d={blobPath(100, 150, 44, 40, 12)} />
-                  <path d={blobPath(100, 96, 48, 45, 13)} />
-                </g>
-
-                {/* paw pads */}
-                <g fill="var(--g-patch)">
-                  <path d={blobPath(52, 153, 12, 11, 7)} />
-                  <path d={blobPath(148, 153, 12, 11, 7)} />
-                  <path d={blobPath(78, 181, 12, 9, 7)} />
-                  <path d={blobPath(122, 181, 12, 9, 7)} />
-                </g>
-
-                {/* belly */}
-                <path d={blobPath(100, 156, 26, 23, 10)} fill="var(--g-light)" opacity="0.65" />
-
-                {/* eye patches and eyes */}
-                <path d={blobPath(77, 87, 21, 20, 10)} fill="var(--g-patch)" />
-                <path d={blobPath(123, 87, 21, 20, 10)} fill="var(--g-patch)" />
-                <Eye cx={77} side={-1} closed={eyesClosed} half={drowsy} gaze={gaze} />
-                <Eye cx={123} side={1} closed={eyesClosed} half={drowsy} gaze={gaze} />
-
-                {/* brows */}
-                {!eyesClosed && (
-                  <g stroke="var(--g-fur)" strokeWidth="4.5" fill="none" strokeLinecap="round" opacity="0.9">
-                    <path d="M67,76 Q77,70 87,73" />
-                    <path d="M133,76 Q123,70 113,73" />
-                  </g>
-                )}
-
-                {/* cheeks */}
-                <ellipse cx="60" cy="118" rx="10" ry="6.5" fill="var(--g-blush)" opacity="0.45" />
-                <ellipse cx="140" cy="118" rx="10" ry="6.5" fill="var(--g-blush)" opacity="0.45" />
-
-                {/* muzzle and nose */}
-                <path d={blobPath(100, 122, 23, 16, 10)} fill="var(--g-light)" opacity="0.9" />
-                <ellipse cx="100" cy="116" rx="13" ry="10" fill="var(--g-dark)" />
-                <ellipse cx="95.5" cy="113" rx="3.4" ry="2.2" fill="#fff" opacity="0.3" />
-
-                <Mouth attention={attention} held={held} />
               </g>
             </g>
           </g>
