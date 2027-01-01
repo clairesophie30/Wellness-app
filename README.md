@@ -13,7 +13,7 @@ Many wellness apps rely on streaks and scores. I wanted the opposite: **self-awa
 ## What it does
 
 - **Today:** rate how light the day feels and your energy, write a note, and tick off small things
-- **Gremlin:** an animated companion you can name, recolor, and pet, with lines that respond to what you're doing
+- **Box:** a wooden feelings box seen from above, where a gremlin, squirrels (anxiety), and a baby lamb (sadness) live among pebbles that hold feelings and experiences
 - **Therapy:** collects notes to bring to your next session
 - **"I'm having a hard time":** text a safe person, read your own evidence and letters, or do a 5-4-3-2-1 grounding exercise
 - **History:** look back on days you wrote something, with no gaps or averages shown
