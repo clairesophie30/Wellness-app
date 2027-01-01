@@ -58,7 +58,13 @@ export default function SettingsLists() {
       d.commitments = d.commitments.map((c) => (c.id === id ? { ...c, archived: true } : c));
     });
 
-  const cardsOf = (kind) => data.cards.filter((c) => c.kind === kind).sort((a, b) => a.order - b.order);
+  // Archived rather than deleted, because every pebble stays in the box.
+  const archiveEvidence = (id) =>
+    update((d) => {
+      d.cards = d.cards.map((c) => (c.id === id ? { ...c, archived: true } : c));
+    });
+
+  const cardsOf = (kind) => data.cards.filter((c) => c.kind === kind && !c.archived).sort((a, b) => a.order - b.order);
   const newCard = (kind) => (d) => ({
     kind,
     order: d.cards.reduce((max, card) => Math.max(max, card.order), -1) + 1,
@@ -78,12 +84,12 @@ export default function SettingsLists() {
       />
       <ListEditor
         title="Evidence"
-        hint="Things that really happened, for when the belief gets loud."
+        hint="Things that really happened, for when the belief gets loud. Removing one keeps its pebble in the box."
         addLabel="Add evidence"
         items={cardsOf("evidence")}
         fields={EVIDENCE_FIELDS}
         onSave={saveTo("cards", "card", newCard("evidence"))}
-        onRemove={removeFrom("cards")}
+        onRemove={archiveEvidence}
       />
       <ListEditor
         title="Letters"

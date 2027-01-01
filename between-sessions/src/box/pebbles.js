@@ -59,6 +59,16 @@ export function arrangePebbles(rocks, nest) {
 }
 
 /**
+ * The gremlin's pillow for the day: one of the older pebbles, never a heavy
+ * one. It keeps the same favourite until tomorrow.
+ */
+export function pickPillow(pebbles, dayKey) {
+  const light = pebbles.filter((p) => p.rock.size !== "large"); // oldest first
+  const older = light.slice(0, Math.ceil(light.length / 2));
+  return older[Math.floor(seededRandom(`pillow-${dayKey}`)() * older.length)] ?? null;
+}
+
+/**
  * The gremlin moves things around while the lid is closed: each day, two
  * pebbles of the same size have swapped spots.
  */

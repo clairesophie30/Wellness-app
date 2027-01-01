@@ -10,10 +10,13 @@ import AddRock from "./AddRock.jsx";
 import { Lamb, SquirrelRunning, SquirrelSitting } from "./Animal.jsx";
 import AnimalDetails from "./AnimalDetails.jsx";
 import RockDetails from "./RockDetails.jsx";
-import { arrangePebbles, BOX_WIDTH, pebbleLook, rearrange } from "./pebbles.js";
+import { arrangePebbles, BOX_WIDTH, pebbleLook, pickPillow, rearrange } from "./pebbles.js";
 import { useWaking } from "./useWaking.js";
 
 const isNight = (hour = new Date().getHours()) => hour >= 20 || hour < 6;
+
+/** At rest: settled by a long press, asleep, or quiet at night. */
+const isNapping = ({ held, attention }, night) => held || attention === "asleep" || attention === "drowsy" || (night && attention === "calm");
 
 /** Makes an SVG group work like a button, for taps and keyboards. */
 const buttonProps = (label, onPress) => ({
@@ -46,6 +49,19 @@ function Pebble({ pebble, selected, onSelect }) {
             strokeWidth="1.5"
           />
         )}
+      </g>
+    </g>
+  );
+}
+
+/** The pebble under the gremlin's cheek while it naps. Can still be read. */
+function Pillow({ pebble, selected, onSelect }) {
+  const { rock, color } = pebble;
+  return (
+    <g transform="translate(82 104) rotate(-4)">
+      <g {...buttonProps(`${rock.kindLabel}: ${rock.title} (the gremlin's pillow)`, onSelect)}>
+        <ellipse rx="50" ry="29" fill={color} stroke={selected ? "#fff" : "#000"} strokeOpacity={selected ? 1 : 0.25} strokeWidth={selected ? 3 : 1.5} />
+        <ellipse cx="-27" cy="-10" rx="12" ry="5" fill="#fff" opacity="0.32" transform="rotate(-16 -27 -10)" />
       </g>
     </g>
   );
@@ -92,15 +108,16 @@ export default function FeelingsBox({ life }) {
   const [selected, setSelected] = useState(null); // { rockId } or { animalId }
   const [adding, setAdding] = useState(false);
   const [noise, setNoise] = useState(null);
+  const [peeking, setPeeking] = useState(false); // one eye open, because someone touched the pillow
   const [holding, setHolding] = useState(null); // a new pebble's id, while it's being looked over
   const stage = useWaking();
 
   const nestRows = Math.max(1, Math.ceil(animals.length / 2));
   const nestBottom = 226 + (nestRows - 1) * 80;
-  const { pebbles, height } = useMemo(() => {
+  const { pebbles, height, favourite } = useMemo(() => {
     const nest = { right: 240, bottom: nestBottom };
     const { pebbles: placed, height: needed } = arrangePebbles(collectRocks(data), nest);
-    return { pebbles: rearrange(placed, todayKey()), height: needed };
+    return { pebbles: rearrange(placed, todayKey()), height: needed, favourite: pickPillow(placed, todayKey()) };
   }, [data, nestBottom]);
 
   const makeNoise = (kind) => setNoise({ text: pickNoise(kind), key: Date.now() });
@@ -119,6 +136,12 @@ export default function FeelingsBox({ life }) {
     return () => window.clearTimeout(id);
   }, [holding]);
 
+  useEffect(() => {
+    if (!peeking) return;
+    const id = window.setTimeout(() => setPeeking(false), 2600);
+    return () => window.clearTimeout(id);
+  }, [peeking]);
+
   const select = (next) => {
     setAdding(false);
     setSelected(next);
@@ -127,6 +150,12 @@ export default function FeelingsBox({ life }) {
   const selectRock = (rock) => {
     select({ rockId: rock.id });
     life.say(rock.size === "large" ? "heavy" : rock.kind === "evidence" || rock.kind === "reach" ? rock.kind : "pebble");
+  };
+
+  const selectPillow = () => {
+    select({ rockId: pillow.rock.id });
+    setPeeking(true);
+    life.say("pillow");
   };
 
   const speakAbout = (species, level) => {
@@ -153,6 +182,10 @@ export default function FeelingsBox({ life }) {
         d.rocks = d.rocks.map((r) => (r.id === rock.id ? { ...r, title, note } : r));
         return;
       }
+      if (rock.kind === "evidence") {
+        d.cards = d.cards.map((c) => (c.id === rock.id ? { ...c, title, body: note } : c));
+        return;
+      }
       const day = d.days[rock.dayKey];
       const feelings = day.feelings.map((f) => (f.id === rock.id ? { ...f, name: title, note } : f));
       d.days = { ...d.days, [rock.dayKey]: { ...day, feelings } };
@@ -168,13 +201,18 @@ export default function FeelingsBox({ life }) {
   const rock = pebbles.find((p) => p.rock.id === selected?.rockId)?.rock;
   const animal = animals.find((a) => a.id === selected?.animalId);
   const night = isNight();
-  const look = stage === "squinting" && !night ? "squint" : stage === "under" ? "closed" : lookFor(life);
+  const napping = stage === "awake" && !holding && isNapping(life, night);
+  const pillow = napping ? favourite : null;
+  const look =
+    stage === "squinting" && !night ? "squint" : stage === "under" ? "closed" : napping ? (peeking ? "peek" : "closed") : lookFor(life);
+  const headPosition = stage === "under" ? "translateY(92px)" : pillow ? "translate(6px, 2px) rotate(-13deg)" : "none";
   const spot = (i) => ({ x: i % 2 ? 26 : 128, y: 142 + Math.floor(i / 2) * 80 });
   const runners = animals.filter((a) => a.species === "squirrel" && animalLevel(a) !== "quiet");
 
   return (
     <main className="px-4 pb-24 pt-4">
-      <SpeechBubble line={stage === "awake" ? life.line : null} />
+      {/* quiet while it naps, unless something was tapped */}
+      <SpeechBubble line={stage === "under" || stage === "squinting" || (napping && !selected) ? null : life.line} />
 
       <svg viewBox={`0 0 ${BOX_WIDTH} ${height}`} className="mt-2 block w-full select-none" role="group" aria-label="Your feelings box" style={gremlinPalette(gremlin.appearance.hue)}>
         <defs>
@@ -194,6 +232,8 @@ export default function FeelingsBox({ life }) {
 
           {/* blanket, behind the gremlin */}
           <path d={`M22,30 Q120,16 226,28 Q240,120 228,${nestBottom - 10} Q120,${nestBottom + 6} 26,${nestBottom - 8} Q12,120 22,30 Z`} fill="#3f6a72" />
+
+          {pillow && <Pillow pebble={pillow} selected={pillow.rock.id === rock?.id} onSelect={selectPillow} />}
 
           {/* the gremlin */}
           <g
@@ -216,7 +256,7 @@ export default function FeelingsBox({ life }) {
               makeNoise("cosy");
             }}
           >
-            <g className="gremlin-head" style={{ transform: stage === "under" ? "translateY(92px)" : "none" }}>
+            <g className="gremlin-head" style={{ transform: headPosition }}>
               <g className={life.squashing ? "gremlin-squash" : undefined}>
                 <g transform="translate(37 16) scale(0.88)">
                   <GremlinHead look={look} attention={life.attention} gaze={life.gaze} />
@@ -233,7 +273,7 @@ export default function FeelingsBox({ life }) {
             />
             <path d={`M20,128 Q125,${stage === "under" ? 92 : 112} 230,128`} fill="none" stroke="#83b3bb" strokeWidth="4" strokeLinecap="round" />
           </g>
-          {stage !== "under" && (
+          {stage !== "under" && !pillow && (
             <g fill="var(--g-fur)" stroke="var(--g-line)" strokeWidth="1.8">
               <path d="M84,125 C84,116 108,116 109,127 C109,138 85,138 84,125 Z M141,127 C142,116 166,116 166,125 C165,138 141,138 141,127 Z" />
               <path d="M91,130 v4 M97,131 v4 M103,130 v4 M147,130 v4 M153,131 v4 M159,130 v4" strokeLinecap="round" />
@@ -260,7 +300,7 @@ export default function FeelingsBox({ life }) {
           ))}
 
           {pebbles.map((p) =>
-            p.rock.id === holding ? null : <Pebble key={p.rock.id} pebble={p} selected={p.rock.id === rock?.id} onSelect={() => selectRock(p.rock)} />,
+            p.rock.id === holding || p.rock.id === pillow?.rock.id ? null : <Pebble key={p.rock.id} pebble={p} selected={p.rock.id === rock?.id} onSelect={() => selectRock(p.rock)} />,
           )}
 
           {runners.flatMap((a, i) =>
@@ -282,7 +322,7 @@ export default function FeelingsBox({ life }) {
           </g>
         </g>
 
-        {noise && (
+        {noise && !napping && (
           <text key={noise.key} x="214" y="52" fontSize="15" fontStyle="italic" fill="#f3e3c8" stroke="#2b1c15" strokeWidth="4" paintOrder="stroke" className="gremlin-noise" aria-hidden="true">
             {noise.text}
           </text>
