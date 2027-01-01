@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useAppData } from "../../data/AppDataProvider.jsx";
+import { levelForRating, withAnimalLevel } from "../../data/rocks.js";
 import { useGremlin } from "../../gremlin/useGremlin.js";
 import Gremlin from "../../gremlin/Gremlin.jsx";
+import Animal from "../../box/Animal.jsx";
 import BackLink from "../../components/BackLink.jsx";
 import RatingScale from "../../components/RatingScale.jsx";
 import { inputClass, panelClass, primaryButtonClass, secondaryButtonClass, textareaClass } from "../../components/styles.js";
@@ -21,6 +23,20 @@ function stepFor(rating, hasUsedSkill) {
 }
 
 const quietLink = "self-center py-2 text-sm text-muted underline decoration-border";
+
+/** Shows the animal as it was at the start, then as it is now. */
+function SettlingAnimal({ species, from, to }) {
+  const [rating, setRating] = useState(from);
+  useEffect(() => {
+    const id = window.setTimeout(() => setRating(to), 1800);
+    return () => window.clearTimeout(id);
+  }, [to]);
+  return (
+    <div className="mb-3 flex h-20 items-end justify-center">
+      <Animal species={species} level={levelForRating(rating)} />
+    </div>
+  );
+}
 
 function SkillList({ heading, intro, skills, onPick }) {
   return (
@@ -49,7 +65,7 @@ function SkillList({ heading, intro, skills, onPick }) {
 }
 
 export default function IntensityCheck() {
-  const { data, today, patchToday } = useAppData();
+  const { data, update, today, patchToday } = useAppData();
   const life = useGremlin("in-now");
   const { gremlin } = data;
 
@@ -59,6 +75,7 @@ export default function IntensityCheck() {
   const [usedSkill, setUsedSkill] = useState(false);
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
+  const [animalId, setAnimalId] = useState(null);
   const [saved, setSaved] = useState(false);
 
   const rate = (value) => {
@@ -87,13 +104,28 @@ export default function IntensityCheck() {
           createdAt: new Date().toISOString(),
           name: name.trim(),
           note: note.trim(),
+          ...(animalId ? { animalId } : {}),
           ratings,
         },
       ],
     });
+    if (animalId) {
+      update((d) => {
+        d.animals = withAnimalLevel(d.animals, animalId, levelForRating(ratings.at(-1)));
+      });
+    }
     setSaved(true);
     setStep("done");
   };
+
+  // Choosing an animal fills in its name, unless the person typed their own.
+  const chooseAnimal = (animal) => {
+    const previous = data.animals.find((a) => a.id === animalId);
+    const next = animal.id === animalId ? null : animal;
+    if (!name.trim() || name === previous?.name) setName(next?.name ?? "");
+    setAnimalId(next?.id ?? null);
+  };
+  const animal = data.animals.find((a) => a.id === animalId);
 
   const first = ratings[0];
   const last = ratings[ratings.length - 1];
@@ -168,8 +200,26 @@ export default function IntensityCheck() {
           <form onSubmit={keepFeeling} className={`flex flex-col gap-3 ${panelClass}`}>
             <h1 className="text-xl font-semibold">Who is this?</h1>
             <p className="text-[15px] leading-relaxed text-muted">
-              Give the feeling a name. It can be a word, a creature, anything.
+              Is it one you know? If not, give it any name you like.
             </p>
+            {data.animals.length > 0 && (
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Is it one you know?">
+                {data.animals.map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    aria-pressed={a.id === animalId}
+                    onClick={() => chooseAnimal(a)}
+                    className={`flex-1 rounded-xl border px-3 pb-2 pt-3 text-sm ${a.id === animalId ? "border-accent bg-accent-soft text-text" : "border-border bg-surface-2 text-muted"}`}
+                  >
+                    <span className="flex h-16 items-end justify-center">
+                      <Animal species={a.species} />
+                    </span>
+                    <span className="mt-1 block">{a.feeling}</span>
+                  </button>
+                ))}
+              </div>
+            )}
             <label className="text-sm text-muted">
               Name
               <input value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
@@ -189,16 +239,22 @@ export default function IntensityCheck() {
 
         {step === "done" && (
           <section className="text-center">
+            {saved && animal && <SettlingAnimal species={animal.species} from={first} to={last} />}
             <h1 className="text-xl font-semibold">That’s enough noticing for now.</h1>
             {last < first && (
               <p className="mt-3 text-[15px] leading-relaxed text-text">
                 It started at {first}. Now it’s at {last}.
               </p>
             )}
-            {saved && <p className="mt-3 text-[15px] leading-relaxed text-muted">You can find {name.trim()} in today’s History.</p>}
+            {saved && <p className="mt-3 text-[15px] leading-relaxed text-muted">There’s a new rock in the box.</p>}
             <Link to="/" className={`mt-6 block ${primaryButtonClass}`}>
               Back to the day
             </Link>
+            {saved && (
+              <Link to="/gremlin" className="mt-4 inline-block text-sm text-muted underline decoration-border">
+                see the box
+              </Link>
+            )}
           </section>
         )}
       </div>

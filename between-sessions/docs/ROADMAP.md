@@ -33,9 +33,12 @@ Only shown at intensity 6 or below; every question skippable, with "save for lat
 
 ## Step 5: The feelings box
 
-- [ ] The Gremlin page becomes a wooden box with the gremlin living inside.
-- [ ] **Rocks** are experiences: processed feelings, evidence cards, moments of reaching out. Each has a name, size (intensity), colour (kind of feeling), date and note; tap to open.
-- [ ] **Animals** are recurring feelings, chosen from original drawings and named by the user. Starting set: squirrels for anxiety (multiply and dart when intense, settle as it eases) and a lamb for sadness (curls up close when intense, wanders and grazes as it eases).
-- [ ] Animals react during the intensity check and carry new rocks into the box; tap an animal to see its rocks.
-- [ ] The gremlin manages rocks and animals: finds new rocks a spot, sits with heavy ones, polishes old ones smooth over time, hands acorns to squirrels, sits beside the lamb.
-- [ ] New gremlin line contexts for rocks and animals.
+- [x] A wooden box seen from above, with a fleece blanket in the corner where the gremlin, squirrels and lamb live.
+- [x] **Pebbles** are feelings and experiences: named feelings, evidence, days you reached out, and ones added by hand. Bigger means heavier. Colours don't mean anything.
+- [x] All pebbles stay. The words on one can be changed, but it can't be taken out.
+- [x] **The gremlin** is an introverted soft bear. It wakes up from under the blanket, holds new pebbles, tucks blanket over heavy ones, and moves a couple around while the lid is closed.
+- [x] **Squirrels** (anxiety) run around when it's strong. **The lamb** (sadness) stays curled up, and sleeps when it's strong.
+- [ ] The gremlin uses an old pebble as a pillow.
+- [ ] Optional real sounds, off by default.
+- [ ] More animals to choose from.
+- [ ] New app icon to match the gremlin.

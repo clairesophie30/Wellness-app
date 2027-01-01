@@ -81,7 +81,7 @@ export function AppDataProvider({ children }) {
           draft.cards.reduce((max, existing) => Math.max(max, existing.order), -1) + 1;
         draft.cards = [
           ...draft.cards,
-          { ...card, id: `card-${Date.now().toString(36)}`, order: nextOrder },
+          { ...card, id: `card-${Date.now().toString(36)}`, order: nextOrder, createdAt: new Date().toISOString() },
         ];
       });
     },

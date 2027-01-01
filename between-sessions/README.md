@@ -36,16 +36,17 @@ src/
   App.jsx                routes, bottom nav, "I'm having a hard time" button
   index.css              colour tokens and gremlin animations
   data/
-    defaults.js          starting content for a new user (gremlin lines, cards, contacts)
+    defaults.js          starting content for a new user (cards, contacts, skills, animals)
     storage.js           load/save, upgrading old data, backup import/export
     AppDataProvider.jsx  shared app state and the useAppData() hook
     dates.js, stats.js   day keys and 7-day counts
   gremlin/
     Gremlin.jsx          the SVG drawing
     useGremlin.js        its "life": blinking, moods, petting, what it says
-    behaviour.js         mood rules, idle animations, line picking
-    blobPath.js          the soft blob shapes it's drawn from
+    behaviour.js         mood rules and idle animations
+    lines.js             everything it says, and the noises it makes
     SpeechBubble.jsx
+  box/                   the feelings box: layout, pebbles, animals, and waking up
   components/            small shared pieces (rating scale, nav, pager, styles)
   screens/               Today, Gremlin, History, Therapy, Settings
     now/                 the hard-moment screens: hub, reach out, evidence, letters, grounding

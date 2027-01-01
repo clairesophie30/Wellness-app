@@ -1,14 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppData } from "../data/AppDataProvider.jsx";
 import {
-  linesForWarmth,
   nextAttention,
   nextBehaviourDelay,
   nextBlinkDelay,
   pickBehaviour,
-  pickLine,
-  warmthSince,
 } from "./behaviour.js";
+import { pickLine } from "./lines.js";
 
 const HOLD_DELAY_MS = 600; // press this long to "hold" (settle) the gremlin
 const RAPID_PET_MS = 900; // two pets closer than this count as rapid
@@ -31,8 +29,7 @@ let lastSceneContext = null;
  * line to say on this screen (e.g. "in-now"); it defaults to "idle".
  */
 export function useGremlin(sceneContext) {
-  const { data, update, petGremlin } = useAppData();
-  const lines = data.gremlinLines;
+  const { update, petGremlin } = useAppData();
 
   const [attention, setAttention] = useState("calm");
   const [blinking, setBlinking] = useState(false);
@@ -48,19 +45,13 @@ export function useGremlin(sceneContext) {
   const holdTimer = useRef(null);
   const lastPetAt = useRef(0);
 
-  const warmth = useMemo(() => warmthSince(data.gremlin.lastSeen), [data.gremlin.lastSeen]);
-
-  const say = useCallback(
-    (context) => {
-      const allowed = linesForWarmth(lines, warmth);
-      const chosen = pickLine(allowed, context, recentLineIds.current);
-      if (chosen) {
-        recentLineIds.current = [chosen.id, ...recentLineIds.current].slice(0, RECENT_LINES);
-        setLine(chosen);
-      }
-    },
-    [lines, warmth],
-  );
+  const say = useCallback((context) => {
+    const chosen = pickLine(context, recentLineIds.current);
+    if (!chosen) return;
+    recentLineIds.current = [chosen.id, ...recentLineIds.current].slice(0, RECENT_LINES);
+    lastInteraction.current = Date.now();
+    setLine(chosen);
+  }, []);
 
   // Keep a ref to the latest `say` so timers always use the current one.
   const sayRef = useRef(say);
@@ -68,16 +59,17 @@ export function useGremlin(sceneContext) {
     sayRef.current = say;
   }, [say]);
 
-  const latest = useRef({ warmth, update, sceneContext });
-  latest.current = { warmth, update, sceneContext };
+  const latest = useRef({ update, sceneContext });
+  latest.current = { update, sceneContext };
 
   // Greeting on the first gremlin of the visit; otherwise a scene-specific line.
   useEffect(() => {
-    const { warmth: w, update: save, sceneContext: scene } = latest.current;
+    const { update: save, sceneContext: scene } = latest.current;
     if (!hasGreetedThisSession) {
       hasGreetedThisSession = true;
       lastSceneContext = scene ?? null;
-      sayRef.current(w > 0 ? "welcome-back" : "greeting");
+      // In a hard moment, skip the small talk.
+      sayRef.current(scene === "in-now" ? "in-now" : "greeting");
       setAttention((a) => nextAttention(a, "visit"));
       save((draft) => {
         draft.gremlin = { ...draft.gremlin, lastSeen: new Date().toISOString() };

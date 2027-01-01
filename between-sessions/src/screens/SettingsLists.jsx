@@ -21,6 +21,18 @@ const STRATEGY_FIELDS = [
   { key: "label", label: "What helps?", required: true },
   { key: "note", label: "A note to yourself (optional)", multiline: true },
 ];
+const ANIMAL_FIELDS = [
+  { key: "name", label: "Name", required: true },
+  { key: "feeling", label: "What feeling is it?", required: true },
+  {
+    key: "species",
+    label: "Animal",
+    options: [
+      { value: "squirrel", label: "Squirrel" },
+      { value: "lamb", label: "Lamb" },
+    ],
+  },
+];
 const COMMITMENT_FIELDS = [{ key: "label", label: "What is it?", required: true }];
 
 /** The parts of the app people fill in themselves. */
@@ -50,6 +62,7 @@ export default function SettingsLists() {
   const newCard = (kind) => (d) => ({
     kind,
     order: d.cards.reduce((max, card) => Math.max(max, card.order), -1) + 1,
+    createdAt: new Date().toISOString(),
   });
 
   return (
@@ -98,6 +111,15 @@ export default function SettingsLists() {
         fields={STRATEGY_FIELDS}
         onSave={saveTo("strategies", "s", () => ({ tier: "settle" }))}
         onRemove={removeFrom("strategies")}
+      />
+      <ListEditor
+        title="Animals in the box"
+        hint="Feelings you know well. Removing one keeps its rocks."
+        addLabel="Add an animal"
+        items={data.animals}
+        fields={ANIMAL_FIELDS}
+        onSave={saveTo("animals", "animal")}
+        onRemove={removeFrom("animals")}
       />
       <ListEditor
         title="Today’s things"

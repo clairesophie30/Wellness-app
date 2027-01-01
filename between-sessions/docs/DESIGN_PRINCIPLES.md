@@ -31,6 +31,6 @@ Everything stays on the device. No accounts, no servers, no analytics. Any featu
 
 A way to reach a real person is one tap from the "I'm having a hard time" screen. Crisis lines are listed on Reach out.
 
-## The gremlin is steady
+## The gremlin is glad to see you, and fine when you're gone
 
-The gremlin can be silly, but in hard moments it's calm and supportive. It never voices its own distress in a way that could add to the user's worry.
+The gremlin is odd, loving, kind and thoughtful, with some drama and sass. It's an introvert and the box is its cosy home, so it's never lonely, waiting or hurt that you were away. In hard moments it's loving and steady, and the drama goes quiet.
