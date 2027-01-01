@@ -1,59 +1,63 @@
 # Between Sessions
 
-A private companion app for the days between therapy appointments.
+A small companion for the days between therapy sessions. A daily check-in, a gremlin that lives with you, a place to collect what you want to bring to therapy, and tools for hard moments: texting someone safe, reading your own evidence and letters, and a 5-4-3-2-1 grounding exercise.
 
-**[Try it live](https://starlit-boba-6b176d.netlify.app)** (works best on a phone; you start with your own empty copy, and nothing you type leaves your device)
+Everything is stored only in the browser on the person's device. The app makes no network requests and has no accounts.
 
-## Why I made it
+## Running it
 
-Therapy is an hour a week. This app is for the rest of it: noticing how a day went, keeping track of what to bring to a session, and having something steady to open in a hard moment.
-
-Many wellness apps rely on streaks and scores. I wanted the opposite: **self-awareness, not self-surveillance.** You can check in when it helps, and nothing counts the days you don't.
-
-## What it does
-
-- **Today:** rate how light the day feels and your energy, write a note, and tick off small things
-- **Gremlin:** an animated companion you can name, recolor, and pet, with lines that respond to what you're doing
-- **Therapy:** collects notes to bring to your next session
-- **"I'm having a hard time":** text a safe person, read your own evidence and letters, or do a 5-4-3-2-1 grounding exercise
-- **History:** look back on days you wrote something, with no gaps or averages shown
-- **Settings:** edit your people, evidence, letters, and daily things, and back up or restore your data
-
-## Design decisions
-
-- **Private by default.** There are no accounts, servers, or analytics. Data stays in the browser, and people can export their own backup. The tradeoff is that it doesn't sync between devices.
-- **No scorekeeping.** I removed the 7-day counts, averages, and "no check-in" labels because they turned reflection into a grade.
-- **Forgiving with data.** Older saved data is filled in to match the current format, and unreadable data is set aside instead of deleted.
-
-The full list is in the [design principles](between-sessions/docs/DESIGN_PRINCIPLES.md).
-
-## Built with
-
-React 19, React Router, Tailwind CSS 4, and Vite. It's an installable web app that works offline, deployed on Netlify from this repo.
-
-## Run it yourself
-
-You'll need Node.js 22 or newer.
+You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
-git clone https://github.com/clairesophie30/Wellness-app.git
-cd Wellness-app/between-sessions
 npm install
 npm run dev
 ```
 
-The [app README](between-sessions/README.md) explains how the code is organized.
+Then open the address it prints (usually http://localhost:5173).
 
-## How it was made
+To make a production build in `dist/`:
 
-I came up with the concept, features, and design principles, and I decide what goes in and what comes out. The code was written with AI assistance (Claude Opus 5.6).
+```bash
+npm run build
+npm run preview   # optional: try the built version locally
+```
 
-The original source was lost, leaving only the compiled site. The codebase was rebuilt from that compiled JavaScript into readable React components, keeping the same saved-data format so existing entries would carry over.
+## Deploying to Netlify
 
-## Status
+`netlify.toml` already tells Netlify how to build the app. In Netlify, open the existing site, go to its build settings, and link it to this GitHub repository. After that, every push to the main branch redeploys automatically.
 
-In active development. Changes are checked with a production build and scripted browser tests; adding those tests to the repo is on the list.
+**Deploy to the same site** (`starlit-boba-6b176d.netlify.app`) to keep existing data. Browser storage belongs to a web address, so a new site or domain starts empty. If you ever move, export a backup from Settings first and import it on the new address.
 
----
+## Project layout
 
-This is a personal project, not medical care or a replacement for it. In the US, you can call or text 988 at any time for crisis support.
+```
+src/
+  main.jsx               app entry: router + data provider
+  App.jsx                routes, bottom nav, "I'm having a hard time" button
+  index.css              colour tokens and gremlin animations
+  data/
+    defaults.js          starting content for a new user (cards, contacts, skills, animals)
+    storage.js           load/save, upgrading old data, backup import/export
+    AppDataProvider.jsx  shared app state and the useAppData() hook
+    dates.js, stats.js   day keys and 7-day counts
+  gremlin/
+    Gremlin.jsx          the SVG drawing
+    useGremlin.js        its "life": blinking, moods, petting, what it says
+    behaviour.js         mood rules and idle animations
+    lines.js             everything it says, and the noises it makes
+    SpeechBubble.jsx
+  box/                   the feelings box: layout, pebbles, animals, and waking up
+  components/            small shared pieces (rating scale, nav, pager, styles)
+  screens/               Today, Gremlin, History, Therapy, Settings
+    now/                 the hard-moment screens: hub, reach out, evidence, letters, grounding
+docs/
+  DESIGN_PRINCIPLES.md   rules every feature is checked against
+  ROADMAP.md             planned features and known issues
+```
+
+## About this codebase
+
+This code was rebuilt from the deployed app's compiled JavaScript after the original source was lost. Behaviour, text and stored data format match the live version, so existing users keep their data. Two things differ:
+
+- **Colours** were recreated by eye, since the original stylesheet wasn't available. Adjust them in `src/index.css`.
+- **App icons** in `public/` are new.
