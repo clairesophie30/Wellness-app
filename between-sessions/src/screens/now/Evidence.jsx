@@ -6,7 +6,7 @@ import CardPager from "../../components/CardPager.jsx";
 
 export default function Evidence() {
   const { data } = useAppData();
-  const cards = data.cards.filter((c) => c.kind === "evidence").sort((a, b) => a.order - b.order);
+  const cards = data.cards.filter((c) => c.kind === "evidence" && !c.archived).sort((a, b) => a.order - b.order);
   const [index, setIndex] = useState(0);
 
   if (cards.length === 0) {

@@ -40,6 +40,7 @@ export const GREMLIN_LINES = {
     "Welcome to the box. It's quiet here. Mostly.",
     "I'll hold it first. Okay. There.",
   ],
+  pillow: ["mmf. Careful. That's my good one.", "You can read it. Just don't wiggle it."],
   heavy: ["We can just sit here with this one.", "I put some blanket on it. It looked cold."],
   pebble: [
     "hm. Yes. I know this one.",

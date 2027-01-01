@@ -38,7 +38,8 @@ Only shown at intensity 6 or below; every question skippable, with "save for lat
 - [x] All pebbles stay. The words on one can be changed, but it can't be taken out.
 - [x] **The gremlin** is an introverted soft bear. It wakes up from under the blanket, holds new pebbles, tucks blanket over heavy ones, and moves a couple around while the lid is closed.
 - [x] **Squirrels** (anxiety) run around when it's strong. **The lamb** (sadness) stays curled up, and sleeps when it's strong.
-- [ ] The gremlin uses an old pebble as a pillow.
+- [x] The gremlin naps with an old pebble as its pillow.
+- [x] Removing evidence in Settings keeps its pebble.
 - [ ] Optional real sounds, off by default.
 - [ ] More animals to choose from.
-- [ ] New app icon to match the gremlin.
+- [x] New app icon to match the gremlin.

@@ -41,7 +41,8 @@ function Mouth({ attention }) {
   return <path d="M100,96 V103 M100,103 Q93,111 86,104 M100,103 Q107,111 114,104" stroke={DARK} strokeWidth="2.5" {...round} />;
 }
 
-/** Just the head, drawn in a 200 x 130 space. `look`: open, drowsy, closed or squint. */
+/** Just the head, drawn in a 200 x 130 space. `look`: open, drowsy,
+ * closed, squint or peek (one eye open). */
 export function GremlinHead({ look = "open", attention = "calm", gaze = { x: 0, y: 0 } }) {
   return (
     <g>
@@ -67,8 +68,8 @@ export function GremlinHead({ look = "open", attention = "calm", gaze = { x: 0, 
       <Mouth attention={look === "open" ? attention : "calm"} />
       <ellipse cx="58" cy="90" rx="8" ry="4.5" fill="#d98fa6" opacity="0.45" />
       <ellipse cx="142" cy="90" rx="8" ry="4.5" fill="#d98fa6" opacity="0.45" />
-      <Eye cx={70} look={look} gaze={gaze} />
-      <Eye cx={130} look={look} gaze={gaze} />
+      <Eye cx={70} look={look === "peek" ? "closed" : look} gaze={gaze} />
+      <Eye cx={130} look={look === "peek" ? "drowsy" : look} gaze={gaze} />
     </g>
   );
 }

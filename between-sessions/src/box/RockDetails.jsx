@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
 import { formatShortTimestamp } from "../data/dates.js";
 import { inputClass, panelClass, primaryButtonClass, secondaryButtonClass, textareaClass } from "../components/styles.js";
 
@@ -56,15 +55,10 @@ export default function RockDetails({ rock, onSave, onClose }) {
         <button type="button" onClick={onClose} className={quietLink}>
           put it back
         </button>
-        {(rock.kind === "feeling" || rock.kind === "experience") && (
+        {rock.kind !== "reach" && (
           <button type="button" onClick={() => setEditing(true)} className={quietLink}>
             change the words
           </button>
-        )}
-        {rock.kind === "evidence" && (
-          <Link to="/settings" className={quietLink}>
-            change the words
-          </Link>
         )}
       </div>
     </section>
