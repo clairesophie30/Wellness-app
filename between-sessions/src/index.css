@@ -238,3 +238,9 @@ body {
     animation: none;
   }
 }
+
+/* --- Setting a worry down --- */
+.worry-words { transition: font-size 1.2s ease, opacity 1.2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .worry-words { transition: none; }
+}

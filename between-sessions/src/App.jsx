@@ -7,6 +7,7 @@ import Therapy from "./screens/Therapy.jsx";
 import Settings from "./screens/Settings.jsx";
 import NowHub from "./screens/now/NowHub.jsx";
 import IntensityCheck from "./screens/now/IntensityCheck.jsx";
+import SetWorryDown from "./screens/now/SetWorryDown.jsx";
 import SitWithIt from "./screens/now/SitWithIt.jsx";
 import ReachOut from "./screens/now/ReachOut.jsx";
 import Evidence from "./screens/now/Evidence.jsx";
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/now" element={<NowHub />} />
         <Route path="/now/check" element={<IntensityCheck />} />
         <Route path="/now/sit" element={<SitWithIt />} />
+        <Route path="/now/set-down" element={<SetWorryDown />} />
         <Route path="/now/reach-out" element={<ReachOut />} />
         <Route path="/now/evidence" element={<Evidence />} />
         <Route path="/now/letters" element={<Letters />} />
