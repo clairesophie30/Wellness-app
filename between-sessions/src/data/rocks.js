@@ -1,5 +1,6 @@
 import { STARTER_EVIDENCE_BODY } from "./defaults.js";
-import { parseDayKey, toDayKey } from "./dates.js";
+import { formatDate, parseDayKey, toDayKey } from "./dates.js";
+import { describeMoment } from "./moments.js";
 
 const sizeForRating = (rating) => (rating >= 7 ? "large" : rating >= 4 ? "medium" : "small");
 
@@ -53,6 +54,10 @@ export function collectRocks(data) {
   }
 
   for (const rock of data.rocks) {
+    if (rock.kind === "moment") {
+      rocks.push({ id: rock.id, kind: "moment", kindLabel: "Moment", when: rock.createdAt, size: "medium", moment: rock, ...describeMoment(rock) });
+      continue;
+    }
     rocks.push({
       id: rock.id,
       kind: "experience",
@@ -64,6 +69,11 @@ export function collectRocks(data) {
     });
   }
 
+  for (const rock of rocks) {
+    rock.dateLabel ??= rock.when ? formatDate(new Date(rock.when)) : "";
+    rock.sortDate ??= rock.when ?? "";
+  }
+  // By when each was added, so a new pebble never moves the others.
   return rocks.sort((a, b) => ((a.when ?? "") < (b.when ?? "") ? -1 : 1));
 }
 

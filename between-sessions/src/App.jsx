@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router";
 import Today from "./screens/Today.jsx";
+import FindPebble from "./screens/FindPebble.jsx";
 import GremlinScreen from "./screens/GremlinScreen.jsx";
 import History from "./screens/History.jsx";
 import Therapy from "./screens/Therapy.jsx";
@@ -20,6 +21,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Today />} />
         <Route path="/gremlin" element={<GremlinScreen />} />
+        <Route path="/gremlin/find" element={<FindPebble />} />
         <Route path="/log" element={<History />} />
         <Route path="/therapy" element={<Therapy />} />
         <Route path="/settings" element={<Settings />} />
