@@ -5,6 +5,7 @@ import { useGremlin } from "../gremlin/useGremlin.js";
 import Gremlin from "../gremlin/Gremlin.jsx";
 import SpeechBubble from "../gremlin/SpeechBubble.jsx";
 import BackupOffer from "../components/BackupOffer.jsx";
+import NextSteps from "../components/NextSteps.jsx";
 import RatingScale from "../components/RatingScale.jsx";
 import { panelClass, textareaClass } from "../components/styles.js";
 
@@ -115,6 +116,7 @@ export default function Today() {
         </section>
       )}
 
+      <NextSteps />
       <BackupOffer />
     </main>
   );

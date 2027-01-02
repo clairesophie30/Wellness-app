@@ -32,6 +32,7 @@ export function normalizeData(raw, now = new Date()) {
     strategies: arrayOr(raw.strategies, defaults.strategies),
     animals: arrayOr(raw.animals, defaults.animals),
     rocks: arrayOr(raw.rocks, defaults.rocks),
+    nextSteps: arrayOr(raw.nextSteps, defaults.nextSteps),
     backup: isObject(raw.backup) ? { ...defaults.backup, ...raw.backup } : defaults.backup,
     gremlin: {
       name: typeof gremlin.name === "string" ? gremlin.name : defaults.gremlin.name,

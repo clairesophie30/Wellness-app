@@ -93,6 +93,7 @@ export function createDefaultData(now = new Date()) {
     strategies: defaultStrategies(),
     animals: defaultAnimals(),
     rocks: [],
+    nextSteps: [],
     backup: { savedAt: null, notBefore: null },
     gremlin: {
       name: "",

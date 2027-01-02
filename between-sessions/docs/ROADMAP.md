@@ -60,9 +60,13 @@ Only shown at intensity 6 or below; every question skippable, with "save for lat
 - [x] Find any pebble by searching words.
 - [x] The gremlin brings a moment, only when asked.
 
+## Step 9: Setting a worry down
+
+- [x] See a thought as a thought, in three small steps, without arguing with it. The worry is never saved.
+- [x] One next step can go on Today, for worries that need something done.
+
 ## Next
 
-- [ ] A place to set a worry down.
 - [ ] One small thing to stay engaged in today.
 - [ ] Semester support: next steps, accommodations and questions for appointments.
 - [ ] Browser tests that run on every pull request.
