@@ -16,6 +16,15 @@ const round = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" };
 function Eye({ cx, look, gaze }) {
   if (look === "squint") return <path d={`M${cx - 10},68 Q${cx},57 ${cx + 10},68`} stroke={EYE} strokeWidth="4.5" {...round} />;
   if (look === "closed") return <path d={`M${cx - 10},66 Q${cx},75 ${cx + 10},66`} stroke={EYE} strokeWidth="3.5" {...round} />;
+  if (look === "down") {
+    return (
+      <g>
+        <ellipse cx={cx} cy="68" rx="10" ry="10" fill={EYE} />
+        <circle cx={cx + (cx < 100 ? 3 : -3)} cy="72" r="3.4" fill="#fff" />
+        <path d={`M${cx - 13},65 Q${cx},58 ${cx + 13},65 V54 H${cx - 13} Z`} fill="var(--g-light)" />
+      </g>
+    );
+  }
   const x = gaze.x * 2;
   const y = gaze.y * 1.6;
   return (
@@ -42,7 +51,7 @@ function Mouth({ attention }) {
 }
 
 /** Just the head, drawn in a 200 x 130 space. `look`: open, drowsy,
- * closed, squint or peek (one eye open). */
+ * closed, squint, peek (one eye open) or down (at something in its paws). */
 export function GremlinHead({ look = "open", attention = "calm", gaze = { x: 0, y: 0 } }) {
   return (
     <g>

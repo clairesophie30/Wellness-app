@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useAppData } from "../../data/AppDataProvider.jsx";
 import { levelForRating, withAnimalLevel } from "../../data/rocks.js";
 import { useGremlin } from "../../gremlin/useGremlin.js";
@@ -69,9 +69,12 @@ export default function IntensityCheck() {
   const life = useGremlin("in-now");
   const { gremlin } = data;
 
-  const [step, setStep] = useState("rate"); // rate, regulate, settle, doing, name, done
+  // ?start=skills goes straight to the calming skills, with no rating first.
+  const [params] = useSearchParams();
+  const [step, setStep] = useState(params.get("start") === "skills" ? "regulate" : "rate"); // rate, regulate, settle, doing, name, done
   const [ratings, setRatings] = useState([]);
   const [skill, setSkill] = useState(null);
+  const [skillStep, setSkillStep] = useState("regulate"); // which list the skill came from
   const [usedSkill, setUsedSkill] = useState(false);
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
@@ -85,6 +88,7 @@ export default function IntensityCheck() {
 
   const pickSkill = (picked) => {
     setSkill(picked);
+    setSkillStep(step);
     setStep("doing");
   };
 
@@ -188,7 +192,7 @@ export default function IntensityCheck() {
             </button>
             <button
               type="button"
-              onClick={() => setStep(stepFor(last, false))}
+              onClick={() => setStep(skillStep)}
               className={`mt-3 w-full ${secondaryButtonClass}`}
             >
               Pick something else

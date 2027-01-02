@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { loadData, saveData } from "./storage.js";
+import { keepDataSafe } from "./backup.js";
 import { todayKey } from "./dates.js";
 
 const AppDataContext = createContext(null);
@@ -11,12 +12,17 @@ export function AppDataProvider({ children }) {
 
   // Save on every change, but not on the very first render (nothing changed yet).
   const isFirstRender = useRef(true);
+  const askedToKeep = useRef(false);
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
     saveData(data);
+    if (!askedToKeep.current) {
+      askedToKeep.current = true;
+      keepDataSafe();
+    }
   }, [data]);
 
   /** Change data with a mutating function applied to a shallow copy. */

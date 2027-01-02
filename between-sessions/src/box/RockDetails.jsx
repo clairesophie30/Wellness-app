@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import { formatShortTimestamp } from "../data/dates.js";
 import { inputClass, panelClass, primaryButtonClass, secondaryButtonClass, textareaClass } from "../components/styles.js";
 
@@ -51,7 +52,10 @@ export default function RockDetails({ rock, onSave, onClose }) {
       <p className="text-xs text-muted">{[rock.kindLabel, rock.when && formatShortTimestamp(rock.when)].filter(Boolean).join(" · ")}</p>
       <h2 className="mt-1 break-words text-lg font-semibold">{rock.title}</h2>
       {rock.note && <p className="mt-2 whitespace-pre-line break-words text-[15px] leading-relaxed text-text">{rock.note}</p>}
-      <div className="mt-3 flex gap-5">
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
+        <Link to={`/now/sit?pebble=${encodeURIComponent(rock.id)}`} className={quietLink}>
+          sit with it
+        </Link>
         <button type="button" onClick={onClose} className={quietLink}>
           put it back
         </button>

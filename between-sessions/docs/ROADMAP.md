@@ -6,7 +6,7 @@ Clean, readable source rebuilt from the deployed app, with the same behaviour an
 
 ## Step 2: Fixes from the review
 
-- [ ] Protect data: call `navigator.storage.persist()`, record when the last backup was exported and suggest one after a few weeks, and encourage adding the app to the home screen (which also protects storage from Safari's automatic cleanup).
+- [x] Protect data: see Step 7. Still to do: encourage adding the app to the home screen.
 - [ ] Review gremlin lines where it sounds distressed (e.g. "I was starting to think about things", "I have been thinking. It went poorly.") against the design principles.
 - [ ] Delete old quarantine copies (`between-sessions/quarantine/*`) after a while, or keep only the newest few.
 - [x] Add editors in Settings for contacts, evidence, letters and today's things.
@@ -17,7 +17,6 @@ Clean, readable source rebuilt from the deployed app, with the same behaviour an
 - [x] **1–3, name it:** the feeling gets a name and identity and is kept in History (it moves to the feelings box in Step 5).
 - [x] **4–6, settle then explore:** offer a coping skill (journaling, meditation), re-rate, then move toward naming the feeling.
 - [x] **7–10, regulate first:** show only regulation strategies (no questions or writing), re-rate, and offer naming once intensity comes down.
-- [ ] Guided breathing circle as a coping skill.
 - [x] Re-rating keeps a record showing the intensity coming down.
 - [x] Strategies editable in Settings. Defaults: ice dive (with a note to check with a doctor first if you have a heart condition or an eating disorder), running, a walk, drinking a big glass of cold water.
 
@@ -43,3 +42,22 @@ Only shown at intensity 6 or below; every question skippable, with "save for lat
 - [ ] Optional real sounds, off by default.
 - [ ] More animals to choose from.
 - [x] New app icon to match the gremlin.
+
+## Step 6: Sitting with it
+
+- [x] A quiet screen where the gremlin holds a pebble with you. No words, timer, score or questions.
+- [x] Any pebble in the box can be sat with again.
+- [x] "This is too much right now" goes straight to calming skills and reaching out.
+
+## Step 7: Keeping words safe
+
+- [x] Ask the browser to keep the app's data.
+- [x] Offer a backup now and then, with an easy "not now".
+
+## Next
+
+- [ ] Memory pebbles: good, ordinary moments in words, with a list that can be searched.
+- [ ] A place to set a worry down.
+- [ ] One small thing to stay engaged in today.
+- [ ] Semester support: next steps, accommodations and questions for appointments.
+- [ ] Browser tests that run on every pull request.
