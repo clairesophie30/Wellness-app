@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useAppData } from "../data/AppDataProvider.jsx";
-import { exportData, importData } from "../data/storage.js";
+import { backupDone, downloadBackup } from "../data/backup.js";
+import { importData } from "../data/storage.js";
 import { useGremlin } from "../gremlin/useGremlin.js";
 import Gremlin from "../gremlin/Gremlin.jsx";
 import SettingsLists from "./SettingsLists.jsx";
@@ -28,14 +29,11 @@ export default function Settings() {
     });
   };
 
-  const downloadBackup = () => {
-    const blob = new Blob([exportData(data)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `between-sessions-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
+  const saveBackup = () => {
+    downloadBackup(data);
+    update((d) => {
+      d.backup = backupDone();
+    });
   };
 
   const restoreBackup = (event) => {
@@ -94,7 +92,7 @@ export default function Settings() {
           Everything lives only on this device. Export a copy somewhere safe, or restore from one.
         </p>
         <div className="mt-3 flex gap-3">
-          <button type="button" onClick={downloadBackup} className={`flex-1 ${secondaryButtonClass}`}>
+          <button type="button" onClick={saveBackup} className={`flex-1 ${secondaryButtonClass}`}>
             Export
           </button>
           <button type="button" onClick={() => fileInput.current?.click()} className={`flex-1 ${secondaryButtonClass}`}>

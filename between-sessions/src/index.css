@@ -215,3 +215,26 @@ body {
     transition: none;
   }
 }
+
+/* --- Sitting with it --- */
+.quiet-screen {
+  background: #1c1310;
+  color: #c4bab0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@keyframes quiet-light {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.32; }
+}
+.quiet-light { opacity: 0.25; animation: quiet-light 12s ease-in-out infinite; }
+@keyframes quiet-rest {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+.quiet-rest { animation: quiet-rest 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .quiet-light,
+  .quiet-rest {
+    animation: none;
+  }
+}
