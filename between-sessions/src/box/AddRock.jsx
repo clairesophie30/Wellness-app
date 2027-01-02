@@ -1,4 +1,5 @@
 import { useState } from "react";
+import MomentForm from "./MomentForm.jsx";
 import { inputClass, panelClass, primaryButtonClass, secondaryButtonClass, textareaClass } from "../components/styles.js";
 
 const SIZES = [
@@ -7,8 +8,30 @@ const SIZES = [
   { id: "large", label: "Heavy" },
 ];
 
-/** Put an experience in the box by hand. */
+/** Put a pebble in the box: something being carried, or a moment to keep. */
 export default function AddRock({ onAdd, onCancel }) {
+  const [kind, setKind] = useState(null);
+
+  if (kind === "moment") return <MomentForm onSave={(moment) => onAdd({ kind: "moment", ...moment })} onCancel={onCancel} />;
+  if (kind === "carrying") return <CarryingForm onAdd={onAdd} onCancel={onCancel} />;
+
+  const choiceClass = "rounded-2xl border border-border bg-surface-2 px-5 py-4 text-left text-[15px] text-text active:scale-[0.98] touch-manipulation";
+  return (
+    <section className={`mt-4 flex flex-col gap-3 ${panelClass}`}>
+      <button type="button" onClick={() => setKind("carrying")} className={choiceClass}>
+        Something I’m carrying
+      </button>
+      <button type="button" onClick={() => setKind("moment")} className={choiceClass}>
+        A moment to keep
+      </button>
+      <button type="button" onClick={onCancel} className="self-center py-1 text-sm text-muted underline decoration-border">
+        never mind
+      </button>
+    </section>
+  );
+}
+
+function CarryingForm({ onAdd, onCancel }) {
   const [title, setTitle] = useState("");
   const [note, setNote] = useState("");
   const [size, setSize] = useState("medium");

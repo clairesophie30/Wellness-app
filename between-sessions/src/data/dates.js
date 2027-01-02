@@ -51,3 +51,11 @@ export const formatShortTimestamp = (iso) =>
     month: "short",
     day: "numeric",
   });
+
+/** e.g. "Dec 29", with the year added when it isn't this year. */
+export const formatDate = (date, now = new Date()) =>
+  date.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    ...(date.getFullYear() === now.getFullYear() ? {} : { year: "numeric" }),
+  });

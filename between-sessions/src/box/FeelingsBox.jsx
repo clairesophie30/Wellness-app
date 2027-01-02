@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router";
 import { useAppData } from "../data/AppDataProvider.jsx";
 import { todayKey } from "../data/dates.js";
+import { pickMoment } from "../data/moments.js";
 import { animalLevel, collectRocks, withAnimalLevel } from "../data/rocks.js";
 import { GremlinHead, gremlinPalette, lookFor } from "../gremlin/Gremlin.jsx";
 import { pickNoise } from "../gremlin/lines.js";
@@ -11,6 +13,7 @@ import { Lamb, SquirrelRunning, SquirrelSitting } from "./Animal.jsx";
 import AnimalDetails from "./AnimalDetails.jsx";
 import RockDetails from "./RockDetails.jsx";
 import { arrangePebbles, BOX_WIDTH, pebbleLook, pickPillow, rearrange } from "./pebbles.js";
+import { useEditRock } from "./useEditRock.js";
 import { useWaking } from "./useWaking.js";
 
 const isNight = (hour = new Date().getHours()) => hour >= 20 || hour < 6;
@@ -110,6 +113,8 @@ export default function FeelingsBox({ life }) {
   const [noise, setNoise] = useState(null);
   const [peeking, setPeeking] = useState(false); // one eye open, because someone touched the pillow
   const [holding, setHolding] = useState(null); // a new pebble's id, while it's being looked over
+  const lastBrought = useRef(null);
+  const editRock = useEditRock();
   const stage = useWaking();
 
   const nestRows = Math.max(1, Math.ceil(animals.length / 2));
@@ -176,20 +181,14 @@ export default function FeelingsBox({ life }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const editRock = (rock, { title, note }) =>
-    update((d) => {
-      if (rock.kind === "experience") {
-        d.rocks = d.rocks.map((r) => (r.id === rock.id ? { ...r, title, note } : r));
-        return;
-      }
-      if (rock.kind === "evidence") {
-        d.cards = d.cards.map((c) => (c.id === rock.id ? { ...c, title, body: note } : c));
-        return;
-      }
-      const day = d.days[rock.dayKey];
-      const feelings = day.feelings.map((f) => (f.id === rock.id ? { ...f, name: title, note } : f));
-      d.days = { ...d.days, [rock.dayKey]: { ...day, feelings } };
-    });
+  const moments = pebbles.filter((p) => p.rock.kind === "moment");
+  const bringMoment = () => {
+    const moment = pickMoment(moments.map((p) => p.rock), lastBrought.current);
+    lastBrought.current = moment.id;
+    select({ rockId: moment.id });
+    setHolding(moment.id);
+    life.say("bring");
+  };
 
   const setLevel = (animal, level) => {
     update((d) => {
@@ -336,6 +335,18 @@ export default function FeelingsBox({ life }) {
           <button type="button" onClick={() => { setSelected(null); setAdding(true); }} className={secondaryButtonClass}>
             Add a pebble
           </button>
+          {pebbles.length > 0 && (
+            <div className="mt-3 flex justify-center gap-6 text-sm text-muted">
+              {moments.length > 0 && (
+                <button type="button" onClick={bringMoment} className="py-2 underline decoration-border">
+                  bring me a moment
+                </button>
+              )}
+              <Link to="/gremlin/find" className="py-2 underline decoration-border">
+                find a pebble
+              </Link>
+            </div>
+          )}
         </div>
       )}
       {adding && <AddRock onAdd={addRock} onCancel={() => setAdding(false)} />}

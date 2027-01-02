@@ -54,9 +54,14 @@ Only shown at intensity 6 or below; every question skippable, with "save for lat
 - [x] Ask the browser to keep the app's data.
 - [x] Offer a backup now and then, with an easy "not now".
 
+## Step 8: Memory pebbles
+
+- [x] Keep a good or ordinary moment in words, with optional details and loose dates.
+- [x] Find any pebble by searching words.
+- [x] The gremlin brings a moment, only when asked.
+
 ## Next
 
-- [ ] Memory pebbles: good, ordinary moments in words, with a list that can be searched.
 - [ ] A place to set a worry down.
 - [ ] One small thing to stay engaged in today.
 - [ ] Semester support: next steps, accommodations and questions for appointments.
