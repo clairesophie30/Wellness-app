@@ -6,7 +6,7 @@ A private companion app for the days between therapy appointments.
 
 ## Why I made it
 
-Therapy is an hour a week. This app is for the rest of it: noticing how a day went, keeping track of what to bring to a session, and having something steady to open in a hard moment.
+Therapy is an hour a week. This app is for the time in between by having something steady to open in a hard moment.
 
 Many wellness apps rely on streaks and scores. I wanted the opposite: **self-awareness, not self-surveillance.** You can check in when it helps, and nothing counts the days you don't.
 
